@@ -1,4 +1,6 @@
 #Requires -Version 5.1
+# UTF-8 konsol (Turkce mesajlar)
+try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false) } catch { }
 <#
 .SYNOPSIS
   GitHub CLI ile yerel repoda origin yokken public repo oluşturur ve main dalını push eder.

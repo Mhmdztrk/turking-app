@@ -1,4 +1,5 @@
 #Requires -Version 5.1
+try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false) } catch { }
 <#
 .SYNOPSIS
   GitHub'da repo açıklaması ve konu etiketleri ekler (gh repo edit).

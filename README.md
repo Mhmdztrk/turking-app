@@ -28,6 +28,22 @@ Komut satırından hata ayıklama derlemesi:
 - **Gradle**: wrapper ile [Gradle 7.5](gradle/wrapper/gradle-wrapper.properties) kullanılır.
 - **Uygulama kimliği**: `com.example.turking` — mağaza yayını için kendi paket adınızla değiştirmeniz gerekir.
 
+## GitHub’a ilk yükleme
+
+1. [GitHub CLI](https://cli.github.com/) kurulu olsun (`winget install GitHub.cli`).
+2. Oturum: `gh auth login` (tarayıcı veya token ile giriş).
+3. Proje kökünde aşağıdakilerden **birini** kullanın:
+   - **Betik (önerilen):** PowerShell’de `.\scripts\github-first-push.ps1`
+   - **Elle:** `gh repo create --public --source=. --remote=origin --push`  
+     (`origin` zaten varsa önce `git remote remove origin` veya farklı bir remote adı seçin.)
+
+Uzak depoyu web arayüzünde oluşturduysanız:
+
+```powershell
+git remote add origin https://github.com/KULLANICI/Turking.git
+git push -u origin main
+```
+
 ## Lisans
 
 Bu depodaki kaynak kod [LICENSE](LICENSE) dosyasındaki koşullarla lisanslanmıştır.

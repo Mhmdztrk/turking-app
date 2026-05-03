@@ -44,6 +44,8 @@ git remote add origin https://github.com/KULLANICI/Turking.git
 git push -u origin main
 ```
 
+Push sonrası (isteğe bağlı) GitHub’daki **About** açıklaması ve konular için: `.\scripts\github-repo-metadata.ps1`
+
 ## Lisans
 
 Bu depodaki kaynak kod [LICENSE](LICENSE) dosyasındaki koşullarla lisanslanmıştır.

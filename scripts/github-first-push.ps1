@@ -4,18 +4,21 @@
   GitHub CLI ile yerel repoda origin yokken public repo oluşturur ve main dalını push eder.
   Önkoşul: gh auth login
 #>
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 $gh = Join-Path ${env:ProgramFiles} "GitHub CLI\gh.exe"
 if (-not (Test-Path $gh)) {
   Write-Error "GitHub CLI bulunamadı: $gh`nKurulum: winget install GitHub.cli"
+  exit 1
 }
 $repoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $repoRoot
 
-& $gh auth status 2>&1 | Out-Null
+$null = & $gh auth status 2>&1
 if ($LASTEXITCODE -ne 0) {
-  Write-Error "GitHub oturumu yok. Önce çalıştırın: gh auth login"
+  Write-Host "GitHub oturumu yok. Önce çalıştırın: gh auth login" -ForegroundColor Yellow
+  exit 1
 }
+$ErrorActionPreference = "Stop"
 
 $remotes = git remote
 if ($remotes -match "origin") {
